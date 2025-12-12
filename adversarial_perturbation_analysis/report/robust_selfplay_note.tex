@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\title{Stress-Testing Self-Play Driving Agents Under Human-Like Perturbations}
+\author{Rohit Chivukula}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Recent work from the EMERGE Lab and collaborators has shown that robust autonomy can
+emerge from large-scale self-play in driving simulators such as Nocturne and GPUDrive.
+While these agents achieve impressive performance on benchmark tasks, their behavior
+under rare but realistic human-like perturbations---such as delayed braking, noisy
+steering, or sudden aggressive maneuvers by other drivers---is less well understood.
+
+This note presents an initial empirical study of how the failure modes of a fixed
+self-play (or PPO) driving policy change as we systematically increase the frequency and
+magnitude of simple human-like perturbations to non-ego agents.
+
+\section{Experimental Setup}
+
+\subsection{Environment and Policy}
+
+Describe the simulator (Nocturne or GPUDrive), scenario family, observation and action
+spaces, and the baseline policy used (e.g., a provided self-play checkpoint or a PPO
+baseline). Include references to the original EMERGE/Nocturne/GPUDrive papers.
+
+\subsection{Perturbation Models}
+
+Formally define the perturbation mechanisms applied to non-ego agents:
+\begin{itemize}
+    \item \textbf{Delayed actions}: with probability $p_{\text{delay}}$, an agent's
+    action at time $t$ is applied at time $t + k$.
+    \item \textbf{Control noise}: additive noise with standard deviation
+    $\sigma_{\text{ctrl}}$ applied to steering or acceleration commands.
+    \item \textbf{Aggressive lane changes}: with probability $p_{\text{agg}}$, an agent
+    attempts a more aggressive merge or lane change than in the nominal policy.
+\end{itemize}
+
+Specify the grid of $(p_{\text{delay}}, k, \sigma_{\text{ctrl}}, p_{\text{agg}})$ values
+used in the sweeps and the number of episodes per configuration.
+
+\subsection{Metrics}
+
+Define the primary metrics:
+\begin{itemize}
+    \item collision rate per episode,
+    \item near-miss count per episode,
+    \item average episode return and length.
+\end{itemize}
+
+Explain how collisions and near misses are detected from simulator signals.
+
+\section{Results}
+
+Present 1--2 key plots or tables summarizing robustness:
+\begin{itemize}
+    \item collision rate as a function of perturbation strength and frequency;
+    \item trade-offs between episode return and safety metrics.
+\end{itemize}
+
+Each figure should reference the exact configuration file(s) in the accompanying code
+repository so that results are reproducible.
+
+\section{Discussion and Limitations}
+
+Discuss qualitative patterns in the failure modes (e.g., specific scenarios where the
+ego policy is brittle) and hypotheses about why robustness degrades. Clearly state
+limitations of this initial study, such as restricted scenario diversity, simplified
+perturbation models, or lack of retraining under perturbations.
+
+\section{Future Work}
+
+Outline concrete next steps:
+\begin{itemize}
+    \item training with perturbation-aware curricula or adversarial self-play;
+    \item incorporating risk-sensitive objectives (e.g., CVaR) into the training or
+    evaluation pipeline;
+    \item importing calibration and reliability metrics from medical imaging to assess
+    safety-critical decision thresholds.
+\end{itemize}
+
+\end{document}
+

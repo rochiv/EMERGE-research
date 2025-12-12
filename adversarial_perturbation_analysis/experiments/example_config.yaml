@@ -1,0 +1,24 @@
+env_name: "Nocturne-ExampleEnv"  # TODO: replace with actual environment id
+policy_path: "checkpoints/baseline_policy.pt"  # TODO: point to pretrained policy
+
+# Number of episodes to run per configuration. For quick sanity checks, use 5–10;
+# for the plots in the report, use at least 50–100.
+num_episodes: 50
+
+# Maximum number of simulator steps per episode.
+max_steps: 1000
+
+# Base RNG seed; individual episodes may offset this (e.g., seed + episode_idx).
+seed: 0
+
+perturbation:
+  # With probability `delay_prob`, an agent's action at time t is applied at time t + delay_steps.
+  delay_prob: 0.1
+  delay_steps: 2
+
+  # Standard deviation of control noise; the exact interpretation depends on the simulator.
+  control_noise_std: 0.05
+
+  # Probability of an over-aggressive merge or lane change.
+  aggressive_lane_change_prob: 0.05
+
